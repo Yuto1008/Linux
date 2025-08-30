@@ -1,0 +1,11 @@
+FROM php:8.2-apache
+
+
+RUN docker-php-ext-install pdo_mysql # MySQLに接続するためのPDO拡張機能をインストール
+RUN a2enmod rewrite # Apacheのmod_rewriteモジュールを有効化（URLの書き換えなどに必要）
+
+
+WORKDIR /var/www/html
+
+
+CMD ["apache2-foreground"]

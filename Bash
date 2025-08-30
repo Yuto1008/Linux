@@ -1,0 +1,2 @@
+mkdir my-docker-app
+cd my-docker-app

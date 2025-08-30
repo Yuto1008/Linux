@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # PHPアプリケーションを動かすためのサービス
+  app:
+    build:
+      context: ./php # コロンの後に半角スペース
+      dockerfile: Dockerfile # コロンの後に半角スペース
+    volumes:
+      - ./php/html:/var/www/html # ホストとコンテナのパスはコロンで区切る
+    ports:
+      - "80:80"
+    depends_on:
+      - db # ハイフンの後に半角スペース
+
+  # MySQLデータベースを動かすためのサービス
+  db:
+    image: mysql:8.0 # appと同じくdbから2スペースインデント
+    environment: # dbから2スペースインデント
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: my_database
+      MYSQL_USER: my_user
+      MYSQL_PASSWORD: my_password
+    volumes: # dbから2スペースインデント
+      - ./mysql/init:/docker-entrypoint-initdb.d # `init` と `.d` に修正
+      - db_data:/var/lib/mysql
+    ports: # dbから2スペースインデント
+      - "3306:3306"
+
+volumes:
+  db_data:
